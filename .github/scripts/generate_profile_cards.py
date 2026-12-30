@@ -788,7 +788,6 @@ def generate_all(
     stats, langs = normalize_stats(user_data, config)
 
     GENERATED_DIR.mkdir(parents=True, exist_ok=True)
-    LOGOS_DIR.mkdir(parents=True, exist_ok=True)
 
     for theme in ("light", "dark"):
         (GENERATED_DIR / f"hero-{theme}.svg").write_text(
@@ -796,12 +795,6 @@ def generate_all(
         )
         (GENERATED_DIR / f"activity-{theme}.svg").write_text(
             render_activity_svg(username, stats, langs, theme), encoding="utf-8"
-        )
-        (LOGOS_DIR / f"stack-{theme}.svg").write_text(
-            render_stack_svg(theme, compact=False), encoding="utf-8"
-        )
-        (LOGOS_DIR / f"stack-compact-{theme}.svg").write_text(
-            render_stack_svg(theme, compact=True), encoding="utf-8"
         )
 
     (GENERATED_DIR / "hero-compact.svg").write_text(
@@ -827,7 +820,7 @@ def main() -> None:
         username_override=args.username,
     )
     print(
-        f"Generated 10 transparent SVGs for @{result['username']} "
+        f"Generated 6 transparent SVGs for @{result['username']} "
         f"(source={result['source']}, contribs_1y={result['stats']['total_contributions_1y']})"
     )
 

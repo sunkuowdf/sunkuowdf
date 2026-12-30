@@ -93,7 +93,11 @@ class ProfileCardTests(unittest.TestCase):
         for path in expected:
             with self.subTest(path=str(path)):
                 self.assertTrue(path.exists(), f"Missing {path}")
-                ET.fromstring(path.read_text(encoding="utf-8"))
+                content = path.read_text(encoding="utf-8")
+                ET.fromstring(content)
+                if path.parent.name == "logos":
+                    ids = __import__("re").findall(r'id="([^"]+)"', content)
+                    self.assertEqual(len(ids), len(set(ids)), f"Duplicate SVG IDs in {path.name}")
 
     def test_sync_username_isolated(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
