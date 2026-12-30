@@ -109,26 +109,61 @@
     <!-- 01 / Experience -->
     <section id="experience" class="section">
       <div class="section-bar">
-        <span data-i18n="sec.experience">01 / 实习经历</span>
+        <span data-i18n="sec.experience">01 / 实习经历与技术深潜</span>
         <i aria-hidden="true"></i>
         <span class="section-meta">BYTEDANCE · KUAISHOU</span>
       </div>
 
-      <div class="edu-list">
-        <article class="edu-row">
-          <div class="edu-main">
-            <h3 data-i18n="exp.bdName">字节跳动 · ByteDance</h3>
-            <p class="edu-degree" data-i18n="exp.bdRole">实习生 · 北京</p>
+      <div class="paper-list">
+        <article class="paper-entry">
+          <div class="entry-head">
+            <div>
+              <p class="entry-tag" data-i18n="exp.bdBadge">算法实习生 · Tako（Personal Agent）· 北京</p>
+              <h2 class="entry-title" data-i18n="exp.bdName">字节跳动 · ByteDance</h2>
+            </div>
+            <time class="entry-time" data-i18n="exp.bdTime">2026.10 — 至今</time>
           </div>
-          <time class="entry-time" data-i18n="exp.bdTime">当前</time>
+
+          <p class="entry-summary" data-i18n="exp.bdSummary">
+            围绕 Personal Agent（Tako）三大核心模块——Browser Agent 两代升级（Skydive 策略优化与伪全双工流式交互）、Memory 三代架构演进与年终个性化 Agent——开展算法策略优化、痛点归因与系统评测闭环。
+          </p>
+
+          <dl class="kpi-strip">
+            <div>
+              <dt data-i18n="exp.bdK1L">伪全双工执行耗时</dt>
+              <dd>-83.2% (6.0×)</dd>
+            </div>
+            <div>
+              <dt data-i18n="exp.bdK2L">Browser 回归达标率</dt>
+              <dd>56.6% → 79.2%</dd>
+            </div>
+            <div>
+              <dt data-i18n="exp.bdK3L">Memory 召回 / 冗余率</dt>
+              <dd>98.2% · 43.4% → 7.5%</dd>
+            </div>
+            <div>
+              <dt data-i18n="exp.bdK4L">长上下文思考命中率</dt>
+              <dd>~5% → 88.2%</dd>
+            </div>
+          </dl>
+
+          <ul class="editorial-list">
+            <li data-i18n="exp.bdB1"><strong>Browser Agent 策略演进（解决丢结果、定位失效与步数触顶）：</strong>针对轻量推理模型在网页交互中的重复点击、页面切换后旧 <code>ref_scope</code> 失效及 50 步触顶末轮交回工具关闭导致主控丢结果等问题，设计前置元素定位校验、分任务终止准则、2 次无进展熔断、软硬步数阈值主动 <code>task_handoff</code> 及末轮纯文本降级交接协议，隔离授权门禁（<code>waiting_input</code>）与普通澄清，实现子任务结果丢失清零、参数错误降 <strong>69%</strong>、回归达标率提升 <strong>+22.6pp</strong>。</li>
+            <li data-i18n="exp.bdB2"><strong>Browser 伪全双工流式架构升级（Skydive / Live）：</strong>突破同步 ReAct 每轮等待 <code>network_idle</code> 与整页快照造成的 5–9s/步冗余开销，推动基于持久 WebSocket 的伪全双工架构落地——上行流式推送增量文本帧（<code>full / diff / nav_delta</code>）并折叠重复导航栏，下行在目标控件/证据就绪后异步下发动作；同时针对全双工下的旧帧误操作优化状态同步与证据核验规则，单任务执行耗时降 <strong>83.2%（6.0×）</strong>、步数触顶率由 <strong>33.3% 降至 13.3%</strong>。</li>
+            <li data-i18n="exp.bdB3"><strong>个性化 Memory 三代演进与四层评测治理：</strong>参与记忆系统由 <strong>V0 静态预注入</strong>（固定 Token 预算）→ <strong>V1 自主检索</strong> → <strong>V2 混合架构（Insight 用户画像 + Action 多源动态检索，覆盖推荐/搜索 30d 与完整对话 365d、list/search 双模式与 <code>skip_pack</code> 截断前统计）</strong>升级；定位惰性模板未注入断点、UTC/本地时区自然日窗口偏移及“工具满分但附加断言幻觉”，基于账号可查行为反向构建分层评测（含无记录与免查对照），实现动态证据获取率 <strong>40% → 60%</strong>、传参准确率 <strong>96.4%</strong>、目标召回 <strong>98.2%</strong>、冗余调用占比由 <strong>43.4% 降至 7.5%</strong>。</li>
+            <li data-i18n="exp.bdB4"><strong>年终个性化 Agent 路由与长上下文指令遵循：</strong>按交付形式与个人数据依赖优化 3 类 Skill（个性化问答 / 年度创意产物 / Recap）路由优先级，约束模型先加载技能规范再读取个人数据，个性化技能召回率由 <strong>63.8% 升至 91.5%（+27.7pp）</strong>、首步加载率由 <strong>53.2% 升至 89.4%</strong> 且通用负例零误触；针对 <strong>&gt;10k Token 长记忆上下文</strong>下轻量模型思考过程严重退化，提出<strong>近端 Few-shot 上下文锚定 + 首尾双向自然语言锚点</strong>方案并通过消融验证（移除首尾锚点下降 <strong>15.1pp</strong>），将思考过程命中率由 <strong>~5% 提升至 88.2%</strong>，同时保持 Skill 路由 <strong>100%</strong>。</li>
+          </ul>
         </article>
 
-        <article class="edu-row">
-          <div class="edu-main">
-            <h3 data-i18n="exp.ksName">快手 · Kuaishou</h3>
-            <p class="edu-degree" data-i18n="exp.ksRole">实习生 · 北京</p>
+        <article class="paper-entry">
+          <div class="entry-head">
+            <div>
+              <p class="entry-tag" data-i18n="exp.ksBadge">算法实习生 · 北京</p>
+              <h2 class="entry-title" data-i18n="exp.ksName">快手 · Kuaishou</h2>
+            </div>
+            <time class="entry-time" data-i18n="exp.ksTime">曾实习</time>
           </div>
-          <time class="entry-time" data-i18n="exp.ksTime">曾实习</time>
+          <p class="entry-summary" data-i18n="exp.ksSummary">曾于快手担任算法实习生，参与大模型与智能体相关算法研发与评测工作。</p>
         </article>
       </div>
     </section>
