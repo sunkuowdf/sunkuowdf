@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#faf9f5" id="theme-color-meta" />
+  <title>孙阔 · Kuo Sun — 大模型后训练、Coding Agent 与无线智能</title>
+  <meta name="description" content="孙阔（Kuo Sun），北京邮电大学网络空间安全硕士（华北电力大学计算机学士）。研究方向涵盖大模型后训练（MoE/LoRA）、无线与空天地多任务大模型，以及 CodePulse Coding Agent 工程与评测。" />
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      try {
+        const storedTheme = localStorage.getItem("sk-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        const meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#141413" : "#faf9f5");
+        const storedLang = localStorage.getItem("sk-lang");
+        if (storedLang === "en" || storedLang === "zh") {
+          document.documentElement.lang = storedLang === "en" ? "en" : "zh-CN";
+          document.documentElement.dataset.lang = storedLang;
+        } else {
+          document.documentElement.dataset.lang = "zh";
+        }
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳转到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Kuo Sun Home">
+        <span>Kuo Sun</span><span class="brand-dot">.</span>
+        <span class="brand-zh">孙阔</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#research" data-i18n="nav.research">科研论文</a>
+        <a href="#codepulse" data-i18n="nav.codepulse">CodePulse</a>
+        <a href="#education" data-i18n="nav.education">教育荣誉</a>
+        <a href="#stack" data-i18n="nav.stack">技术栈</a>
+        <a href="#contact" data-i18n="nav.contact">联系</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="control-btn" id="lang-toggle" aria-label="Switch language">EN</button>
+        <button type="button" class="control-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">北京邮电大学 硕士 · 网络空间安全 · 北京</p>
+        <h1 id="hero-title" class="hero-title">
+          <span data-i18n="hero.namePrimary">孙阔</span><span class="accent-dot">.</span>
+          <span class="hero-name-alt" data-i18n="hero.nameSecondary">Kuo Sun</span>
+        </h1>
+        <p class="hero-role" data-i18n="hero.role">大模型后训练、Coding Agent 与无线智能</p>
+        <p class="hero-lede" data-i18n="hero.lede">
+          聚焦参数高效微调（MoE-LoRA / 动态路由）、资源受限端侧推理优化与自主 Coding Agent 架构设计。目前以一作与二作推进两篇顶刊论文，并核心构建了基于 MCP 延迟加载与 SWE-bench-Live 评测驱动的 CodePulse 编程助手。
+        </p>
+
+        <div class="hero-metrics" role="list">
+          <div class="metric-item" role="listitem">
+            <span class="metric-idx">01</span>
+            <strong class="metric-val" data-i18n="hero.m1Val">2 篇在投顶刊</strong>
+            <span class="metric-sub" data-i18n="hero.m1Sub">IEEE TWC 一作 · Nature Comm. 二作</span>
+          </div>
+          <div class="metric-item" role="listitem">
+            <span class="metric-idx">02</span>
+            <strong class="metric-val" data-i18n="hero.m2Val">CodePulse Agent</strong>
+            <span class="metric-sub" data-i18n="hero.m2Sub">MCP Token 降 85% · 保留率 17% → 90%</span>
+          </div>
+          <div class="metric-item" role="listitem">
+            <span class="metric-idx">03</span>
+            <strong class="metric-val" data-i18n="hero.m3Val">北邮硕士 · 华电本科</strong>
+            <span class="metric-sub" data-i18n="hero.m3Sub">211 科班 · 互联网+省金 / 挑战杯省一</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#research" data-i18n="hero.ctaResearch">浏览科研成果</a>
+          <a class="btn-ghost" href="#codepulse" data-i18n="hero.ctaCodepulse">CodePulse 架构台</a>
+          <a class="btn-link" href="https://github.com/sunkuo-bupt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn-link" href="mailto:15044473987@163.com">15044473987@163.com</a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="manifold-stage">
+          <canvas id="manifold-canvas" width="420" height="360" aria-label="Interactive 3D State Manifold visualization"></canvas>
+        </div>
+        <figcaption class="manifold-caption">
+          <span>MOE ROUTING · 3D STATE MANIFOLD</span>
+          <span class="caption-hint" data-i18n="hero.dragHint">可拖动旋转</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 01 / Research -->
+    <section id="research" class="section">
+      <div class="section-bar">
+        <span data-i18n="sec.research">01 / 科研经历与论文</span>
+        <i aria-hidden="true"></i>
+        <span class="section-meta">LLM · MOE-LORA · WIRELESS AI</span>
+      </div>
+
+      <div class="paper-list">
+        <article class="paper-entry">
+          <div class="entry-head">
+            <div>
+              <p class="entry-tag" data-i18n="paper1.badge">第一作者 · IEEE TWC 在投（中科院一区 / JCR Q1）</p>
+              <h2 class="entry-title" data-i18n="paper1.title">时频解耦多任务无线智能的大语言模型</h2>
+            </div>
+            <time class="entry-time" data-i18n="paper1.time">2026.03 — 至今</time>
+          </div>
+
+          <p class="entry-summary" data-i18n="paper1.summary">
+            面向复杂物理时序场景，基于 Decoder-only（GPT）架构构建统一多任务预测框架，在单一模型中联合完成信道预测、波束选择与链路自适应等异构任务。
+          </p>
+
+          <dl class="kpi-strip">
+            <div>
+              <dt data-i18n="paper1.k1Label">可训练参数</dt>
+              <dd>&lt; 5%</dd>
+            </div>
+            <div>
+              <dt data-i18n="paper1.k2Label">注意力复杂度</dt>
+              <dd>O((T×N)²) → O(T²N+TN²)</dd>
+            </div>
+            <div>
+              <dt data-i18n="paper1.k3Label">LEO 信道 NMSE</dt>
+              <dd>-15.12 → -20.04 dB</dd>
+            </div>
+            <div>
+              <dt data-i18n="paper1.k4Label">部署加速</dt>
+              <dd data-i18n="paper1.k4Val">INT8 量化 · Scaling Law</dd>
+            </div>
+          </dl>
+
+          <ul class="editorial-list">
+            <li data-i18n="paper1.b1"><strong>时序 Token 化与表征学习：</strong>设计时间帧编码器与子载波混合器，将连续、高维、异构物理状态映射至 LLM 表征空间，结合任务标识与物理条件嵌入联合建模长程时间依赖与跨频域相关性。</li>
+            <li data-i18n="paper1.b2"><strong>参数高效微调与动态路由：</strong>引入 LoRA 与轻量级双驱动 Router（融合输入序列动态物理特征与 Task-Id 联合条件先验），自适应计算 Top-k 专家激活权重，实现任务通用特征共享与特异性建模解耦。</li>
+            <li data-i18n="paper1.b3"><strong>效率优化与实验验证：</strong>通过时频解耦注意力与 INT8 低比特量化优化端侧吞吐，在 LEO 多任务仿真数据集上系统完成基线对比、消融实验、专家路由分析与 Scaling Law 验证。</li>
+          </ul>
+        </article>
+
+        <article class="paper-entry">
+          <div class="entry-head">
+            <div>
+              <p class="entry-tag" data-i18n="paper2.badge">第二作者 · Nature Communications 在投（论文撰写中）</p>
+              <h2 class="entry-title" data-i18n="paper2.title">基于 Transformer 的空天地智能仿真与预测系统</h2>
+            </div>
+            <time class="entry-time" data-i18n="paper2.time">2025.09 — 至今</time>
+          </div>
+
+          <p class="entry-summary" data-i18n="paper2.summary">
+            参与构建跨域多任务智能仿真与预测大模型闭环系统，将高维动态异构序列抽象为统一时空 Token 流，打通“合成数据生成—预训练基座迁移—多任务联合训练—闭环评测”全流程。
+          </p>
+
+          <dl class="kpi-strip">
+            <div>
+              <dt data-i18n="paper2.k1Label">微调参数量</dt>
+              <dd>1.13M (1.27%)</dd>
+            </div>
+            <div>
+              <dt data-i18n="paper2.k2Label">路由结构</dt>
+              <dd data-i18n="paper2.k2Val">8 专家 MoE-LoRA</dd>
+            </div>
+            <div>
+              <dt data-i18n="paper2.k3Label">多任务扩展成本</dt>
+              <dd data-i18n="paper2.k3Val">降低 90%+</dd>
+            </div>
+            <div>
+              <dt data-i18n="paper2.k4Label">6 项序列任务平均提升</dt>
+              <dd>+0.99 dB</dd>
+            </div>
+          </dl>
+
+          <ul class="editorial-list">
+            <li data-i18n="paper2.b1"><strong>语义空间对齐：</strong>设计轻量级可学习 Adapter（两层 Linear + 1D-CNN + GELU），实现跨分布、多场景连续特征与大模型隐层空间的端到端对齐，并针对下游任务定制轻量化预测头。</li>
+            <li data-i18n="paper2.b2"><strong>参数高效多任务训练：</strong>冻结预训练 Transformer 主干，在 FFN 层引入 8 专家 MoE-LoRA 并结合 Task-Gating 动态软路由，有效抑制多任务负迁移。</li>
+            <li data-i18n="paper2.b3"><strong>两阶段训练与梯度平衡：</strong>设计“模态对齐预热 + 联合微调”两阶段范式，融合 Cosine Annealing 与动态权重平均（DWA）平衡异构梯度，在多项任务上展现优异的 Few-shot 跨域迁移能力。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / CodePulse Coding Agent -->
+    <section id="codepulse" class="section">
+      <div class="section-bar">
+        <span data-i18n="sec.codepulse">02 / 核心工程 · CODEPULSE AGENT</span>
+        <i aria-hidden="true"></i>
+        <span class="section-meta">REACT · MCP · SWE-BENCH-LIVE</span>
+      </div>
+
+      <div class="entry-head">
+        <div>
+          <p class="entry-tag" data-i18n="cp.badge">核心开发者 · 独立负责五层架构与核心技术决策</p>
+          <h2 class="entry-title" data-i18n="cp.title">CodePulse Coding Agent — 轻量级 AI 编程助手</h2>
+        </div>
+        <time class="entry-time">2026.01 — 2026.05</time>
+      </div>
+
+      <p class="entry-summary" data-i18n="cp.summary">
+        以 ReAct 驱动 LLM 自主完成代码理解、任务规划、工具调用与修改验证，采用五层解耦架构，支持 Anthropic 与 OpenAI 双协议流式接入及大规模 MCP 工具生态。
+      </p>
+
+      <!-- Interactive Workbench -->
+      <div class="workbench" aria-label="CodePulse Interactive Explorer">
+        <div class="workbench-tabs" role="tablist" aria-label="CodePulse perspectives">
+          <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" aria-controls="panel-arch" id="tab-arch" data-tab="arch" data-i18n="cp.tabArch">
+            01 · 五层解耦架构
+          </button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="panel-mcp" id="tab-mcp" data-tab="mcp" data-i18n="cp.tabMcp">
+            02 · MCP 延迟加载 (-85%)
+          </button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="panel-eval" id="tab-eval" data-tab="eval" data-i18n="cp.tabEval">
+            03 · SWE-bench-Live 评测
+          </button>
+        </div>
+
+        <!-- Tab 1: 5-Layer Architecture -->
+        <div class="wb-panel is-active" id="panel-arch" role="tabpanel" aria-labelledby="tab-arch">
+          <div class="arch-grid">
+            <div class="arch-stack" role="list">
+              <button type="button" class="arch-layer is-selected" data-layer="0" role="listitem">
+                <span class="layer-num">L5</span>
+                <span class="layer-name" data-i18n="cp.l5Name">交互与任务编排层</span>
+                <span class="layer-tag">Plan · Subagent</span>
+              </button>
+              <button type="button" class="arch-layer" data-layer="1" role="listitem">
+                <span class="layer-num">L4</span>
+                <span class="layer-name" data-i18n="cp.l4Name">ReAct 核心推理循环</span>
+                <span class="layer-tag">Loop · Verify</span>
+              </button>
+              <button type="button" class="arch-layer" data-layer="2" role="listitem">
+                <span class="layer-num">L3</span>
+                <span class="layer-name" data-i18n="cp.l3Name">元数据驱动工具调度器</span>
+                <span class="layer-tag">ACL · Concurrency</span>
+              </button>
+              <button type="button" class="arch-layer" data-layer="3" role="listitem">
+                <span class="layer-num">L2</span>
+                <span class="layer-name" data-i18n="cp.l2Name">两层渐进式上下文预算</span>
+                <span class="layer-tag">Budget · Compaction</span>
+              </button>
+              <button type="button" class="arch-layer" data-layer="4" role="listitem">
+                <span class="layer-num">L1</span>
+                <span class="layer-name" data-i18n="cp.l1Name">双协议流式适配与 MCP 注册</span>
+                <span class="layer-tag">Anthropic · OpenAI</span>
+              </button>
+            </div>
+            <div class="arch-detail" id="arch-detail" aria-live="polite">
+              <p class="detail-eyebrow" id="arch-detail-eyebrow">LAYER 05 · ORCHESTRATION</p>
+              <h3 class="detail-title" id="arch-detail-title">交互与任务编排层</h3>
+              <p class="detail-body" id="arch-detail-body"></p>
+              <p class="detail-impact" id="arch-detail-impact"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: MCP Deferred Loading -->
+        <div class="wb-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
+          <p class="wb-intro" data-i18n="cp.mcpIntro">
+            在百级 MCP 工具场景下，全量注入工具 JSON Schema 会迅速挤占上下文窗口。CodePulse 通过延迟加载机制仅在首轮暴露轻量级工具索引，按需拉取完整 Schema，配合两层渐进式预算管理显著抑制 Token 膨胀。
+          </p>
+          <div class="bar-compare">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-i18n="cp.mcpBase">全量 Schema 注入（基线 · 100+ Tools）</span>
+                <strong class="mono-num">100%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-muted" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-i18n="cp.mcpOpt">CodePulse MCP 延迟加载</span>
+                <strong class="mono-num accent-text">15% (-85%)</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-accent" style="width: 15%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wb-footnotes">
+            <span data-i18n="cp.mcpNote1">· 流式协议归一化：统一封装 Anthropic 与 OpenAI 兼容协议</span>
+            <span data-i18n="cp.mcpNote2">· 权限控制、并发策略与结果裁剪统一收口至框架层</span>
+          </div>
+        </div>
+
+        <!-- Tab 3: SWE-bench-Live Evaluation -->
+        <div class="wb-panel" id="panel-eval" role="tabpanel" aria-labelledby="tab-eval" hidden>
+          <p class="wb-intro" data-i18n="cp.evalIntro">
+            基于 SWE-bench-Live 搭建 Agent 自动化评测流水线，覆盖 Bug 定位、代码修复与长对话上下文保留测试，以量化数据驱动 Prompt 与压缩摘要模板持续迭代。
+          </p>
+          <div class="bar-compare">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-i18n="cp.evalBase">初始压缩策略 · 关键信息保留率</span>
+                <strong class="mono-num">17%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-muted" style="width: 17%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-i18n="cp.evalOpt">评测数据迭代后 · 关键信息保留率</span>
+                <strong class="mono-num accent-text">90% (+73pp)</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-accent" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wb-footnotes">
+            <span data-i18n="cp.evalNote1">· 工程实践：结合 Claude Code / Codex、Plan Mode、Subagent 与自动化验证形成闭环工作流</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Education, Leadership & Honors -->
+    <section id="education" class="section">
+      <div class="section-bar">
+        <span data-i18n="sec.education">03 / 教育背景、校园经历与荣誉</span>
+        <i aria-hidden="true"></i>
+        <span class="section-meta">BUPT · NCEPU · HONORS</span>
+      </div>
+
+      <div class="edu-list">
+        <article class="edu-row">
+          <div class="edu-main">
+            <h3 data-i18n="edu.buptName">北京邮电大学（211）</h3>
+            <p class="edu-degree" data-i18n="edu.buptDeg">网络空间安全 · 工学硕士</p>
+            <p class="edu-role" data-i18n="edu.buptRole">实验室室长：负责实验室日常运营与计算资源调度，定期组织学术研讨并搭建组内知识库与项目进度追踪。</p>
+          </div>
+          <time class="entry-time" data-i18n="edu.buptTime">2025.09 — 至今</time>
+        </article>
+
+        <article class="edu-row">
+          <div class="edu-main">
+            <h3 data-i18n="edu.ncepuName">华北电力大学（211）</h3>
+            <p class="edu-degree" data-i18n="edu.ncepuDeg">计算机科学与技术 · 工学学士</p>
+            <p class="edu-role" data-i18n="edu.ncepuRole">班级班长：统筹 30+ 人班级日常与学业互助小组，协调师生沟通，所在班级获评“优秀班集体”。</p>
+          </div>
+          <time class="entry-time">2021.09 — 2025.06</time>
+        </article>
+      </div>
+
+      <div class="honors-grid">
+        <div class="honor-block">
+          <p class="honor-label" data-i18n="honors.compTitle">学科竞赛</p>
+          <ul class="editorial-list compact">
+            <li data-i18n="honors.c1">第九届“互联网+”大学生创新创业大赛 <strong>省级金奖</strong></li>
+            <li data-i18n="honors.c2">“挑战杯”大学生学术科技作品竞赛 <strong>省级一等奖</strong></li>
+          </ul>
+        </div>
+        <div class="honor-block">
+          <p class="honor-label" data-i18n="honors.awardTitle">奖学金与语言能力</p>
+          <ul class="editorial-list compact">
+            <li data-i18n="honors.a1">科技创新奖学金 · 国家励志奖学金 · 校级二等奖学金</li>
+            <li data-i18n="honors.a2">院系三好学生 · 社会实践先进个人 · 通过 CET-6（熟练阅读英文论文与技术文档）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Technical Stack -->
+    <section id="stack" class="section">
+      <div class="section-bar">
+        <span data-i18n="sec.stack">04 / 技术栈</span>
+        <i aria-hidden="true"></i>
+        <span class="section-meta">CORE · POST-TRAINING · AGENTS</span>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3 data-i18n="stack.g1">核心语言与深度学习</h3>
+          <div class="tag-cloud">
+            <span>Python</span><span>PyTorch</span><span>Transformer</span><span>C++</span><span>TypeScript</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3 data-i18n="stack.g2">基座模型与后训练微调</h3>
+          <div class="tag-cloud">
+            <span>Llama</span><span>Qwen</span><span>DeepSeek</span><span>MoE</span><span>LoRA</span><span>Adapter</span><span>PPO</span><span>DPO</span><span>GRPO</span><span>RLHF</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3 data-i18n="stack.g3">分布式训练与推理优化</h3>
+          <div class="tag-cloud">
+            <span>DeepSpeed</span><span>vLLM</span><span>INT8 Quantization</span><span>Scaling Laws</span><span>CUDA</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3 data-i18n="stack.g4">Agent 系统与工程实践</h3>
+          <div class="tag-cloud">
+            <span>LangChain</span><span>RAG</span><span>MCP</span><span>Skills / Tools</span><span>SWE-bench-Live</span><span>Claude Code</span><span>Codex</span><span>Docker</span><span>Linux</span><span>Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Contact -->
+    <section id="contact" class="section">
+      <div class="section-bar">
+        <span data-i18n="sec.contact">05 / 联系方式</span>
+        <i aria-hidden="true"></i>
+        <span class="section-meta">OPEN TO RESEARCH &amp; ENGINEERING</span>
+      </div>
+
+      <div class="contact-panel">
+        <p class="contact-note" data-i18n="contact.note">
+          欢迎交流大模型后训练、MoE-LoRA、无线智能或 Coding Agent 架构与评测方向的研究合作与实习机会。
+        </p>
+        <div class="contact-links">
+          <a class="contact-item" href="mailto:15044473987@163.com">
+            <span class="contact-k">EMAIL</span>
+            <span class="contact-v">15044473987@163.com</span>
+          </a>
+          <button type="button" class="copy-btn" id="copy-email" data-email="15044473987@163.com" data-i18n="contact.copy">复制邮箱</button>
+          <a class="contact-item" href="https://github.com/sunkuo-bupt" target="_blank" rel="noopener noreferrer">
+            <span class="contact-k">GITHUB</span>
+            <span class="contact-v">@sunkuo-bupt ↗</span>
+          </a>
+          <div class="contact-item static">
+            <span class="contact-k" data-i18n="contact.locK">LOCATION</span>
+            <span class="contact-v" data-i18n="contact.locV">北京 · 北京邮电大学</span>
+          </div>
+        </div>
+        <span class="sr-only" id="copy-status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kuo Sun · 孙阔</span>
+      <div class="footer-links">
+        <a href="https://github.com/sunkuo-bupt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:15044473987@163.com">Email</a>
+        <a href="#top" data-i18n="footer.top">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

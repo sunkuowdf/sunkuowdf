@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="186" viewBox="0 0 420 186" fill="none" role="img" aria-label="Kuo Sun · 孙阔 — LLM post-training, coding agents &amp; wireless AI">
+  <title>Kuo Sun · 孙阔 — LLM post-training, coding agents &amp; wireless AI</title>
+  <style>
+    .rule { stroke: #d8dee4; }
+    .eyebrow { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; fill: #b24d2e; }
+    .name { font: 600 30px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; letter-spacing: -0.025em; fill: #1f2328; }
+    .name-dot { font: 600 30px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #d97757; }
+    .name-zh { font: 400 14px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #6e7781; }
+    .role { font: 500 14.5px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #1f2328; }
+    .bio { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #59636e; }
+    .idx { font: 500 9px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; fill: #b24d2e; }
+    .metric { font: 600 13px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #1f2328; font-variant-numeric: tabular-nums; }
+    .sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #59636e; }
+    .sub-accent { font: 500 10.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #b24d2e; }
+    @media (prefers-color-scheme: dark) {
+      .rule { stroke: #30363d; }
+      .eyebrow, .idx, .sub-accent { fill: #e28765; }
+      .name, .role, .metric { fill: #e6edf3; }
+      .name-dot { fill: #e0805e; }
+      .name-zh { fill: #7d8590; }
+      .bio, .sub { fill: #8b949e; }
+    }
+  </style>
+  <text x="2" y="16" class="eyebrow">BUPT M.S. ’28 · CYBERSPACE SECURITY · BEIJING</text>
+  <text x="2" y="53" class="name">Kuo Sun<tspan class="name-dot">.</tspan><tspan dx="10" class="name-zh">孙阔</tspan></text>
+  <text x="2" y="78" class="role">LLM post-training, coding agents &amp; wireless AI</text>
+  <text x="2" y="99" class="bio">Code here · papers &amp; CV on sunkuo-bupt.github.io</text>
+  <line class="rule" x1="2" y1="116" x2="418" y2="116" />
+  <g transform="translate(2, 134)">
+    <text x="0" y="0" class="idx">01</text>
+    <text x="0" y="18" class="metric">2 Papers</text>
+    <text x="0" y="34" class="sub">IEEE TWC (1st) · Nat. Comm. (2nd)</text>
+  </g>
+  <line class="rule" x1="208" y1="126" x2="208" y2="171" />
+  <g transform="translate(226, 134)">
+    <text x="0" y="0" class="idx">02</text>
+    <text x="0" y="18" class="metric">CodePulse</text>
+    <text x="0" y="34" class="sub-accent">sunkuo-bupt.github.io ↗</text>
+  </g>
+  <line class="rule" x1="0" y1="185" x2="420" y2="185" />
+</svg>
