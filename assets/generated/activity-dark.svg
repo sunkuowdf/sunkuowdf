@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="150" viewBox="0 0 860 150" fill="none" role="img" aria-label="GitHub Activity and Most Used Languages for sunkuo-bupt">
-  <title>GitHub Activity &amp; Languages for sunkuo-bupt</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="150" viewBox="0 0 860 150" fill="none" role="img" aria-label="GitHub Activity and Most Used Languages for sunkuowdf">
+  <title>GitHub Activity &amp; Languages for sunkuowdf</title>
   <style>
     .eyebrow { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.09em; fill: #e28765; }
     .meta { font: 400 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7d8590; }
@@ -17,7 +17,7 @@
   </defs>
   <line x1="0" y1="0.5" x2="860" y2="0.5" stroke="#30363d" />
   <text x="2" y="24" class="eyebrow">01 / GITHUB ACTIVITY</text>
-  <text x="414" y="24" text-anchor="end" class="meta">@sunkuo-bupt</text>
+  <text x="414" y="24" text-anchor="end" class="meta">@sunkuowdf</text>
   <circle cx="6" cy="50" r="2" fill="#e0805e" />
   <text x="18" y="54" class="label">Commits (1y)</text>
   <text x="256" y="54" text-anchor="end" class="value">248</text>

@@ -1,13 +1,13 @@
 {
-  "username": "sunkuo-bupt",
-  "site_url": "https://sunkuo-bupt.github.io/sunkuo-bupt",
+  "username": "sunkuowdf",
+  "site_url": "https://sunkuowdf.github.io/sunkuowdf",
   "name_en": "Kuo Sun",
   "name_zh": "孙阔",
   "email": "15044473987@163.com",
   "eyebrow": "BUPT M.S. ’28 · CYBERSPACE SECURITY · BEIJING",
   "role": "LLM post-training, coding agents & wireless AI",
-  "bio": "Research & agent code here · papers & CV on sunkuo-bupt.github.io/sunkuo-bupt",
-  "bio_compact": "Code here · papers & CV on sunkuo-bupt.github.io",
+  "bio": "Research & agent code here · papers & CV on sunkuowdf.github.io/sunkuowdf",
+  "bio_compact": "Code here · papers & CV on sunkuowdf.github.io",
   "manifold_caption": "MOE ROUTING · 3D STATE MANIFOLD",
   "highlights": [
     {
@@ -25,7 +25,7 @@
     {
       "idx": "03",
       "metric": "Portfolio",
-      "sub": "sunkuo-bupt.github.io ↗",
+      "sub": "sunkuowdf.github.io ↗",
       "accent": true
     }
   ],

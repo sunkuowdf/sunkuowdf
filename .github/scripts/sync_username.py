@@ -29,8 +29,8 @@ def sync_username(new_username: str, root: Path = ROOT) -> tuple[str, str]:
 
     cfg["username"] = new_username
     cfg["site_url"] = new_site
-    cfg["bio"] = cfg["bio"].replace(f"{old_username}.github.io/{old_username}", f"{new_username}.github.io/{new_username}")
-    cfg["bio_compact"] = cfg["bio_compact"].replace(f"{old_username}.github.io/{old_username}", f"{new_username}.github.io/{new_username}")
+    cfg["bio"] = cfg["bio"].replace(f"{old_username}.github.io/{old_username}", f"{new_username}.github.io/{new_username}").replace(f"{old_username}.github.io", f"{new_username}.github.io")
+    cfg["bio_compact"] = cfg["bio_compact"].replace(f"{old_username}.github.io/{old_username}", f"{new_username}.github.io/{new_username}").replace(f"{old_username}.github.io", f"{new_username}.github.io")
     for item in cfg.get("highlights", []):
         if f"{old_username}.github.io" in item.get("sub", ""):
             item["sub"] = item["sub"].replace(f"{old_username}.github.io", f"{new_username}.github.io")

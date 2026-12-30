@@ -16,7 +16,7 @@
   <text x="2" y="18" class="eyebrow">BUPT M.S. ’28 · CYBERSPACE SECURITY · BEIJING</text>
   <text x="2" y="61" class="name">Kuo Sun<tspan class="name-dot">.</tspan><tspan dx="12" class="name-zh">孙阔</tspan></text>
   <text x="2" y="89" class="role">LLM post-training, coding agents &amp; wireless AI</text>
-  <text x="2" y="112" class="bio">Research &amp; agent code here · papers &amp; CV on sunkuo-bupt.github.io/sunkuo-bupt</text>
+  <text x="2" y="112" class="bio">Research &amp; agent code here · papers &amp; CV on sunkuowdf.github.io/sunkuowdf</text>
 
   <line x1="2" y1="132" x2="554" y2="132" stroke="#d8dee4" />
   <g transform="translate(2, 150)">
@@ -34,7 +34,7 @@
   <g transform="translate(398, 150)">
     <text x="0" y="0" class="idx">03</text>
     <text x="0" y="18" class="metric">Portfolio</text>
-    <text x="0" y="34" class="sub-accent">sunkuo-bupt.github.io ↗</text>
+    <text x="0" y="34" class="sub-accent">sunkuowdf.github.io ↗</text>
   </g>
 
   <g aria-hidden="true">

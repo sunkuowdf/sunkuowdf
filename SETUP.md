@@ -6,13 +6,13 @@
 
 ---
 
-## 一、快速推送到 GitHub（当前默认用户名：`sunkuo-bupt`）
+## 一、快速推送到 GitHub（当前默认用户名：`sunkuowdf`）
 
-1. 在 GitHub 上新建一个**与你的用户名完全同名的公开仓库**：`sunkuo-bupt/sunkuo-bupt`。
+1. 在 GitHub 上新建一个**与你的用户名完全同名的公开仓库**：`sunkuowdf/sunkuowdf`。
 2. 将本项目推送到 `main` 分支：
 
 ```bash
-git remote add origin https://github.com/sunkuo-bupt/sunkuo-bupt.git
+git remote add origin https://github.com/sunkuowdf/sunkuowdf.git
 git push -u origin main
 ```
 
@@ -20,10 +20,10 @@ git push -u origin main
    - 将 **Build and deployment → Source** 设为 **GitHub Actions**。
 4. 打开仓库的 **Settings → Actions → General**：
    - 将 **Workflow permissions** 设为 **Read and write permissions**（用于每天定时更新统计 SVG）。
-5. 进入仓库 **Actions** 页面，手动运行一次 **Update profile stats**，即可拉取你的真实 GitHub 数据并发布 GitHub Pages 站点（`https://sunkuo-bupt.github.io/sunkuo-bupt/`）。
+5. 进入仓库 **Actions** 页面，手动运行一次 **Update profile stats**，即可拉取你的真实 GitHub 数据并发布 GitHub Pages 站点（`https://sunkuowdf.github.io/sunkuowdf/`）。
 
 > 提示：如果后续更换 GitHub 用户名，运行 `python3 .github/scripts/sync_username.py <新用户名>` 即可一键同步所有配置、链接与 SVG。
-> 如果希望个人网站直接绑定在根路径 `https://sunkuo-bupt.github.io/`，只需再创建一个 `sunkuo-bupt.github.io` 仓库并把 `index.html`、`assets/` 和 `.nojekyll` 放进去即可，零改动生效。
+> 如果希望个人网站直接绑定在根路径 `https://sunkuowdf.github.io/`，只需再创建一个 `sunkuowdf.github.io` 仓库并把 `index.html`、`assets/` 和 `.nojekyll` 放进去即可，零改动生效。
 
 ## 二、本地预览与测试
 
