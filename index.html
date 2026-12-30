@@ -111,22 +111,22 @@
       <div class="section-bar">
         <span data-i18n="sec.experience">01 / 实习经历与技术深潜</span>
         <i aria-hidden="true"></i>
-        <span class="section-meta">BYTEDANCE · KUAISHOU</span>
+        <span class="section-meta">BYTEDANCE · TAKO · KUAISHOU</span>
       </div>
 
       <div class="paper-list">
         <article class="paper-entry">
           <div class="entry-head">
             <div>
-              <p class="entry-tag" data-i18n="exp.bdBadge">算法实习生 · Tako（Personal Agent）· 北京</p>
+              <p class="entry-tag" data-i18n="exp.bdBadge">算法实习生 · Tako（Personal Agent，对标 Muse）· 北京</p>
               <h2 class="entry-title" data-i18n="exp.bdName">字节跳动 · ByteDance</h2>
             </div>
             <time class="entry-time" data-i18n="exp.bdTime">2026.10 — 至今</time>
           </div>
 
-          <p class="entry-summary" data-i18n="exp.bdSummary">
-            围绕 Personal Agent（Tako）三大核心模块——Browser Agent 两代升级（Skydive 策略优化与伪全双工流式交互）、Memory 三代架构演进与年终个性化 Agent——开展算法策略优化、痛点归因与系统评测闭环。
-          </p>
+          <div class="context-box" data-i18n="exp.bdContext">
+            <strong>项目背景（Tako Personal Agent）：</strong>字节跳动面向个人用户的下一代任务型智能助手（对标 Muse），核心目标是突破传统单轮对话 Bot 的能力边界，构建集<strong>云端浏览器自主执行（Browser-Use）</strong>、<strong>长期记忆与个人上下文（Insight 画像 + Action 行为检索）</strong>及<strong>多技能任务路由</strong>于一体的个人助理闭环。实习期间聚焦轻量化模型部署下的四大核心挑战：多步网页执行可靠性、实时交互延迟、个性化记忆精准召回与防幻觉，以及超长记忆上下文下的指令遵循退化。
+          </div>
 
           <dl class="kpi-strip">
             <div>
@@ -147,12 +147,152 @@
             </div>
           </dl>
 
-          <ul class="editorial-list">
-            <li data-i18n="exp.bdB1"><strong>Browser Agent 策略演进（解决丢结果、定位失效与步数触顶）：</strong>针对轻量推理模型在网页交互中的重复点击、页面切换后旧 <code>ref_scope</code> 失效及 50 步触顶末轮交回工具关闭导致主控丢结果等问题，设计前置元素定位校验、分任务终止准则、2 次无进展熔断、软硬步数阈值主动 <code>task_handoff</code> 及末轮纯文本降级交接协议，隔离授权门禁（<code>waiting_input</code>）与普通澄清，实现子任务结果丢失清零、参数错误降 <strong>69%</strong>、回归达标率提升 <strong>+22.6pp</strong>。</li>
-            <li data-i18n="exp.bdB2"><strong>Browser 伪全双工流式架构升级（Skydive / Live）：</strong>突破同步 ReAct 每轮等待 <code>network_idle</code> 与整页快照造成的 5–9s/步冗余开销，推动基于持久 WebSocket 的伪全双工架构落地——上行流式推送增量文本帧（<code>full / diff / nav_delta</code>）并折叠重复导航栏，下行在目标控件/证据就绪后异步下发动作；同时针对全双工下的旧帧误操作优化状态同步与证据核验规则，单任务执行耗时降 <strong>83.2%（6.0×）</strong>、步数触顶率由 <strong>33.3% 降至 13.3%</strong>。</li>
-            <li data-i18n="exp.bdB3"><strong>个性化 Memory 三代演进与四层评测治理：</strong>参与记忆系统由 <strong>V0 静态预注入</strong>（固定 Token 预算）→ <strong>V1 自主检索</strong> → <strong>V2 混合架构（Insight 用户画像 + Action 多源动态检索，覆盖推荐/搜索 30d 与完整对话 365d、list/search 双模式与 <code>skip_pack</code> 截断前统计）</strong>升级；定位惰性模板未注入断点、UTC/本地时区自然日窗口偏移及“工具满分但附加断言幻觉”，基于账号可查行为反向构建分层评测（含无记录与免查对照），实现动态证据获取率 <strong>40% → 60%</strong>、传参准确率 <strong>96.4%</strong>、目标召回 <strong>98.2%</strong>、冗余调用占比由 <strong>43.4% 降至 7.5%</strong>。</li>
-            <li data-i18n="exp.bdB4"><strong>年终个性化 Agent 路由与长上下文指令遵循：</strong>按交付形式与个人数据依赖优化 3 类 Skill（个性化问答 / 年度创意产物 / Recap）路由优先级，约束模型先加载技能规范再读取个人数据，个性化技能召回率由 <strong>63.8% 升至 91.5%（+27.7pp）</strong>、首步加载率由 <strong>53.2% 升至 89.4%</strong> 且通用负例零误触；针对 <strong>&gt;10k Token 长记忆上下文</strong>下轻量模型思考过程严重退化，提出<strong>近端 Few-shot 上下文锚定 + 首尾双向自然语言锚点</strong>方案并通过消融验证（移除首尾锚点下降 <strong>15.1pp</strong>），将思考过程命中率由 <strong>~5% 提升至 88.2%</strong>，同时保持 Skill 路由 <strong>100%</strong>。</li>
-          </ul>
+          <!-- Interactive Tako Deep-Dive Workbench -->
+          <div class="workbench" data-workbench="tako" aria-label="Tako Technical Deep Dive">
+            <div class="workbench-tabs" role="tablist" aria-label="Tako workstreams">
+              <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" aria-controls="tako-panel-skydive" id="tako-tab-skydive" data-tab="tako-skydive" data-i18n="exp.tab1">
+                01 · Browser 策略演进
+              </button>
+              <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="tako-panel-live" id="tako-tab-live" data-tab="tako-live" data-i18n="exp.tab2">
+                02 · 伪全双工架构 (Live)
+              </button>
+              <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="tako-panel-memory" id="tako-tab-memory" data-tab="tako-memory" data-i18n="exp.tab3">
+                03 · Memory 三代演进
+              </button>
+              <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="tako-panel-yearend" id="tako-tab-yearend" data-tab="tako-yearend" data-i18n="exp.tab4">
+                04 · 年终 Agent &amp; 长上下文
+              </button>
+            </div>
+
+            <!-- Tako Tab 1: Browser Strategy Evolution (Skydive) -->
+            <div class="wb-panel is-active" id="tako-panel-skydive" role="tabpanel" aria-labelledby="tako-tab-skydive">
+              <p class="wb-intro" data-i18n="exp.t1Intro">
+                将云端浏览器子 Agent 从高延迟旗舰模型迁移至轻量化推理模型（Skydive 阶段），系统定位并治理长链路网页操作中的状态失步、无效重试与终态结果丢失问题。
+              </p>
+              <div class="case-grid">
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.probLabel">核心问题归因</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t1P1"><strong>步数触顶丢结果：</strong>达到 50 步硬上限时 Runtime 自动关闭工具调用并标记失败，模型末轮仍尝试调用 <code>task_handoff</code>，导致此前已核实的全部网页证据丢失、前端卡片消失。</li>
+                    <li data-i18n="exp.t1P2"><strong>页面切换定位失效：</strong>跨页跳转或局部 DOM 刷新后沿用旧 <code>ref_scope</code> 元素引用，引发高频参数校验报错与对同一控件的反复无效点击。</li>
+                    <li data-i18n="exp.t1P3"><strong>主控重复派单：</strong>子任务交回摘要存在未确认项时主 Agent 反复重派相似子任务，操作量翻倍但最终任务质量并未提升。</li>
+                    <li data-i18n="exp.t1P4"><strong>授权与澄清冲突：</strong>云浏览器未授权进入 <code>waiting_input</code> 时被主控误转通用澄清工具，出现重复授权卡并打断恢复流程。</li>
+                  </ul>
+                </div>
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.solLabel">关键解决手段</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t1S1"><strong>前置定位校验与熔断：</strong>在策略层强约束 <code>ref_scope</code> 与元素 ref 配对校验，引入同目标连续 2 次无进展熔断、下拉选项预读取与逐项证据标记机制。</li>
+                    <li data-i18n="exp.t1S2"><strong>软硬阈值主动交回 + 末轮文本降级：</strong>设定软/硬步数阈值提前触发主动 <code>task_handoff</code>；进入仅允许纯文本的末轮时按统一结构交回已核实事实、来源与缺口，确保主控无损接收并合并跨任务证据。</li>
+                    <li data-i18n="exp.t1S3"><strong>分任务终止准则：</strong>针对打开、下载、查询、比价、操作 5 类场景显式定义完成终态，前置校验日期/预算/税费等硬约束后再结束任务。</li>
+                    <li data-i18n="exp.t1S4"><strong>状态契约分流：</strong>严格分离平台原生授权等待与普通业务澄清，建立「路由 → 工具执行 → 子任务终态 → 主回复交付」四层回归口径。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="case-impact">
+                <span class="case-impact-tag">IMPACT</span>
+                <span data-i18n="exp.t1Impact">子任务结果丢失清零 · 参数错误 -69% · 回归达标率 56.6% → 79.2% (+22.6pp) · 同题均时较强模型基线 -42.7%</span>
+              </div>
+            </div>
+
+            <!-- Tako Tab 2: Pseudo-Full-Duplex Browser (Live) -->
+            <div class="wb-panel" id="tako-panel-live" role="tabpanel" aria-labelledby="tako-tab-live" hidden>
+              <p class="wb-intro" data-i18n="exp.t2Intro">
+                针对同步 ReAct 浏览器“每轮必须等待整页 <code>network_idle</code> + 整页快照”导致单步空等 5–9 秒的架构瓶颈，推进向基于 WebSocket 的伪全双工流式架构演进。
+              </p>
+              <div class="case-grid">
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.probLabel">核心问题归因</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t2P1"><strong>串行同步阻塞：</strong>传统 ReAct 每步需等非核心资源与整页快照完成才进入模型推理，感知与执行完全串行，复杂网页任务动辄耗时 3–4 分钟。</li>
+                    <li data-i18n="exp.t2P2"><strong>全双工旧帧竞态：</strong>切入持续流式连接后，动作发出到页面完成渲染存在时间差，过早回执会导致模型基于过期画面重复点击或操作错位。</li>
+                    <li data-i18n="exp.t2P3"><strong>速度-质量权衡与尾延迟：</strong>流式提速伴随部分任务提前结束或条件漏核，且浏览器完成后主控生成终答仍存在明显尾延迟，同时站点风控与登录会污染模型对比口径。</li>
+                  </ul>
+                </div>
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.solLabel">关键解决手段</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t2S1"><strong>WebSocket 双向增量帧协议：</strong>上行（Browser → Model）流式推送紧凑纯文本增量帧（<code>[full]</code> 基准帧 / <code>[diff]</code> 变更帧 / <code>[nav_delta]</code> 跳转增量）并折叠重复导航栏；下行（Model → Browser）在目标控件或证据就绪后立即异步下发 <code>act / finish / handoff</code>。</li>
+                    <li data-i18n="exp.t2S2"><strong>状态同步与证据核验规则：</strong>配合非阻塞动作静默确认后移至新帧就绪，在 Live 策略中约束“以完整帧建基、导航后重检可交互对象、分候选隔离规格/价格防止串用”，抑制旧帧误操作。</li>
+                    <li data-i18n="exp.t2S3"><strong>分段计时与无风控配对评测：</strong>拆分单轮 TTFT、浏览器执行时长与交回后尾延迟，建立风控/登录整对剔除规则，客观量化全双工与多模型选型的收益边界。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="case-impact">
+                <span class="case-impact-tag">IMPACT</span>
+                <span data-i18n="exp.t2Impact">浏览器执行均时 -83.2% (6.0× 提速) · 步数触顶率 33.3% → 13.3% · 交回尾延迟压缩至均值 7.85s</span>
+              </div>
+            </div>
+
+            <!-- Tako Tab 3: Memory 3-Stage Evolution -->
+            <div class="wb-panel" id="tako-panel-memory" role="tabpanel" aria-labelledby="tako-tab-memory" hidden>
+              <div class="evo-strip">
+                <div class="evo-step">
+                  <span class="evo-ver">V0 · 静态预注入</span>
+                  <span class="evo-desc" data-i18n="exp.mV0">首轮前固定预算（4k Token）注入 48h 短期 + 30d 中期主题，无查询改写与来源过滤。</span>
+                </div>
+                <div class="evo-step">
+                  <span class="evo-ver">V1 · 自主检索</span>
+                  <span class="evo-desc" data-i18n="exp.mV1">模型按需调用单一记忆检索工具（7d 窗口），推荐与搜索共用入口，缺完整历史会话能力。</span>
+                </div>
+                <div class="evo-step is-latest">
+                  <span class="evo-ver">V2 · Insight + Action 混合架构</span>
+                  <span class="evo-desc" data-i18n="exp.mV2">静态注入每日更新的用户画像（Insight）+ 动态按需检索多源行为（Action：推荐/搜索 30d、完整会话 365d、双模式检索与统计）。</span>
+                </div>
+              </div>
+              <div class="case-grid">
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.probLabel">核心问题归因</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t3P1"><strong>召回未注入断点：</strong>上游记忆服务成功召回，但惰性渲染模板缺失记忆入口 key，导致模型实际输入完全看不到长期记忆信号。</li>
+                    <li data-i18n="exp.t3P2"><strong>来源漏选与时区偏移：</strong>查询“搜索页分享”仅查推荐流导致假空；按同名 UTC 日期查询引发跨时区自然日窗口偏移，漏召当地清晨记录；混淆搜索来源与主动点击（<code>strict_click</code>）。</li>
+                    <li data-i18n="exp.t3P3"><strong>冗余补查与附加断言幻觉：</strong>已有足够证据仍反复变参补查；工具满分返回后，模型常补充无法由现有记录证明的“全集断言”或将截断样本外推至全量。</li>
+                  </ul>
+                </div>
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.solLabel">关键解决手段</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t3S1"><strong>端到端数据流对齐：</strong>沿「召回 → 合并 → 模板渲染 → 模型输入」排查并对齐版本化 Prompt 与测试路由，恢复长期信号注入。</li>
+                    <li data-i18n="exp.t3S2"><strong>多源参数契约与双模式治理：</strong>明确 <code>list</code>（时间倒序 + <code>skip_pack</code> 截断前统计）与 <code>search</code>（多语义查询）分工，规范跨来源组合、用户时区自然日窗与空结果分级补查策略。</li>
+                    <li data-i18n="exp.t3S3"><strong>反向构造四层评测闭环：</strong>基于账号真实可查行为反向出题并加入无记录/免查对照，解耦「应调覆盖 / 传参合理性 / 召回明细 / 回答证据忠实度」四层指标，按证据缺口遏制冗余调用。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="case-impact">
+                <span class="case-impact-tag">IMPACT</span>
+                <span data-i18n="exp.t3Impact">动态证据获取率 40% → 60% · 传参准确率 96.4% · 目标召回 98.2% · 冗余调用占比 43.4% → 7.5%</span>
+              </div>
+            </div>
+
+            <!-- Tako Tab 4: Year-End Personalization Agent & Long-Context Anchoring -->
+            <div class="wb-panel" id="tako-panel-yearend" role="tabpanel" aria-labelledby="tako-tab-yearend" hidden>
+              <p class="wb-intro" data-i18n="exp.t4Intro">
+                搭建并优化年终个性化总结 Agent，统一承接纯个性化问答、年度创意产物与年度形象 Recap 三类高频场景，攻克长上下文指令稀释与复杂产物交付稳定性问题。
+              </p>
+              <div class="case-grid">
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.probLabel">核心问题归因</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t4P1"><strong>Skill 路由绕过与交叉误判：</strong>部分创意场景与普通问答均输出文本，轻量模型面对简单计数/回忆请求易跳过 Skill 直接调数据工具，导致规范失效。</li>
+                    <li data-i18n="exp.t4P2"><strong>&gt;10k 长上下文指令稀释：</strong>注入全年个人记忆后，系统提示词（M1）与用户 Query 间隔超 10k Token，轻量模型的场景化思考过程输出率跌至仅 ~5%。</li>
+                    <li data-i18n="exp.t4P3"><strong>复杂产物交付链路断点：</strong>PDF 生成出现短行不规则表格校验失败、跨地域存储/下载签名映射遗漏，以及工具 formatter 覆盖模型动态进度预告等问题。</li>
+                  </ul>
+                </div>
+                <div class="case-col">
+                  <p class="case-col-label" data-i18n="exp.solLabel">关键解决手段</p>
+                  <ul class="case-list">
+                    <li data-i18n="exp.t4S1"><strong>3 类 Skill 优先级与先载规范约束：</strong>扩展个人数据与产物工具集（4 → 7），按交付形式与个人数据依赖显式界定路由边界，在 SP 顶部强约束“先加载 Skill 再查数”与隐私脱敏规则，推动主 SP 模块化合版。</li>
+                    <li data-i18n="exp.t4S2"><strong>近端 Few-shot + 首尾双向锚点：</strong>在用户 Query 紧邻前置位注入含典型对话示例的近端锚点消息（M4），联合 M1 首尾双向自然语言锚点并禁用内部术语，经消融验证移除首尾锚点命中率下降 15.1pp。</li>
+                    <li data-i18n="exp.t4S3"><strong>产物交付端到端修复：</strong>协同落地表格短行尾部空单元格归一化、跨地域存储/签名映射补齐与异步终稿回收校验（文件标识 + SHA256 + 逐页渲染）。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="case-impact">
+                <span class="case-impact-tag">IMPACT</span>
+                <span data-i18n="exp.t4Impact">个性化 Skill 召回 63.8% → 91.5% (+27.7pp) · 首步加载 53.2% → 89.4% · 思考命中 ~5% → 88.2% (路由 100%) · PDF 回归 0/10 → 8/10</span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="paper-entry">

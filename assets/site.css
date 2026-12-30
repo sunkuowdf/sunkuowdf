@@ -774,6 +774,130 @@ h1, h2, h3, p {
   color: var(--faint);
 }
 
+/* Tako Deep-Dive Case Study Layout */
+.context-box {
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.9rem 1.05rem;
+  background: var(--surface);
+  border-left: 2.5px solid var(--clay);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.91rem;
+  color: var(--muted);
+  line-height: 1.72;
+}
+
+.context-box strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.case-col {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.case-col-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.case-list {
+  margin: 0;
+  padding-left: 1.05rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.66;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.case-list li::marker {
+  color: var(--clay);
+}
+
+.case-list strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.case-list code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  padding: 0.06rem 0.3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--fg);
+}
+
+.case-impact {
+  margin-top: 0.95rem;
+  padding: 0.72rem 0.95rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--fg);
+}
+
+.case-impact-tag {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.evo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.95rem;
+}
+
+.evo-step {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.65rem 0.8rem;
+}
+
+.evo-step.is-latest {
+  border-color: var(--clay);
+  background: var(--clay-soft);
+}
+
+.evo-ver {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.evo-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 /* Education & Honors */
 .edu-list {
   display: flex;
@@ -989,6 +1113,8 @@ h1, h2, h3, p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .arch-grid,
+  .case-grid,
+  .evo-strip,
   .honors-grid,
   .stack-grid {
     grid-template-columns: 1fr;
