@@ -36,7 +36,7 @@
   <g>
     <circle cx="342" cy="88" r="43" fill="none" stroke="#30363d" stroke-dasharray="2 4" stroke-width="1" />
     <circle cx="342" cy="88" r="36" fill="none" stroke="#e0805e" stroke-width="2.2" />
-    <text x="342" y="89" text-anchor="middle" class="ring-num">9</text>
+    <text x="342" y="89" text-anchor="middle" class="ring-num">10</text>
     <text x="342" y="102" text-anchor="middle" class="ring-sub">1Y CONTRIBS</text>
   </g>
 
@@ -45,14 +45,19 @@
   <text x="460" y="24" class="eyebrow">02 / LANGUAGES</text>
   <text x="858" y="24" text-anchor="end" class="meta">PUBLIC REPOS</text>
   <g clip-path="url(#lang-bar-clip)">
-    <rect x="460.00" y="42" width="372.88" height="6" fill="#3572A5" />
-    <rect x="832.88" y="42" width="25.12" height="6" fill="#f1e05a" />
+    <rect x="460.00" y="42" width="356.86" height="6" fill="#3572A5" />
+    <rect x="816.86" y="42" width="24.04" height="6" fill="#f1e05a" />
+    <rect x="840.89" y="42" width="17.11" height="6" fill="#e16737" />
   </g>
   <circle cx="464" cy="70" r="3.6" fill="#3572A5" />
   <text x="475" y="74" class="lang">Python</text>
-  <text x="648" y="74" text-anchor="end" class="pct">93.7%</text>
+  <text x="648" y="74" text-anchor="end" class="pct">89.7%</text>
   <circle cx="674" cy="70" r="3.6" fill="#f1e05a" />
   <text x="685" y="74" class="lang">JavaScript</text>
-  <text x="858" y="74" text-anchor="end" class="pct">6.3%</text>
+  <text x="858" y="74" text-anchor="end" class="pct">6.0%</text>
+  <line x1="460" y1="83" x2="858" y2="83" stroke="#21262d" />
+  <circle cx="464" cy="96" r="3.6" fill="#e16737" />
+  <text x="475" y="100" class="lang">MATLAB</text>
+  <text x="648" y="100" text-anchor="end" class="pct">4.3%</text>
   <line x1="0" y1="149.5" x2="860" y2="149.5" stroke="#30363d" />
 </svg>
